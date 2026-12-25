@@ -1,0 +1,33 @@
+name: Story
+description: Something a user can do or see in the app
+type: Story
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      value: "As a ..., I want ..., so that ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: >-
+        One numbered scenario per criterion. Tests refer to them as
+        GH-<issue number>.<scenario number>, so don't renumber them later.
+      value: |
+        1. Given ..., when ..., then ...
+        2. Given ..., when ..., then ...
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What this story leaves out on purpose.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes and open questions
+      description: Design notes, links to Question issues, written assumptions.

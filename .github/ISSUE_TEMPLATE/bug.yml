@@ -1,0 +1,53 @@
+name: Bug
+description: Something doesn't work as it should
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. **Never include real financial data**, in text or in screenshots: use invented values.
+
+        Found a security problem? Don't open an issue. [Report it privately](https://github.com/Andro3Grazie/quid/security/advisories/new).
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - Quid
+        - Quid Beta
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and macOS version
+      placeholder: "e.g. Quid 0.1.0, macOS 26.7"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: How often it happens, a workaround, screenshots with invented data.

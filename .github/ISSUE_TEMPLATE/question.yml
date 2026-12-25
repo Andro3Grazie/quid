@@ -1,0 +1,27 @@
+name: Question
+description: A decision to make before work can go on
+type: Question
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why it matters, and which issues wait for the answer.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: The possible answers, with the one you recommend.
+  - type: textarea
+    id: assumption
+    attributes:
+      label: Assumption until answered
+      description: What to assume so that work can start anyway.
