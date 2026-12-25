@@ -2,7 +2,7 @@
 
 ## Setup
 
-Setup instructions and git hooks arrive with story FND-05. The Xcode project is generated with XcodeGen: edit `project.yml`, never the `.xcodeproj`, which isn't committed.
+Setup instructions and git hooks arrive with [#6](https://github.com/Andro3Grazie/quid/issues/6). The Xcode project is generated with XcodeGen: edit `project.yml`, never the `.xcodeproj`, which isn't committed.
 
 ## Pick an issue
 
@@ -19,31 +19,12 @@ Pick only issues with the status **Ready** in the Quid Project: they are refined
 
 One story, task or bug = one branch = one pull request into `main`.
 
-Everything starts with the issue key:
+The GitHub issue number is the only id, whatever the issue type:
 
-| Issue | Key | Example title |
-|---|---|---|
-| Story | the story id | `EXP-01: add an expense` |
-| QA test task | the story id plus `-QA` | `EXP-01-QA: test adding an expense` |
-| Other task or bug | `GH-` plus the issue number | `GH-42: fix the date filter` |
-
-- **Commit and PR titles:** `<key>: <short summary>`. No prefixes such as `feat:`, and no `#` at the start (git treats it as a comment).
-- **Branch name:** `<key>-<short-name>`, e.g. `FND-01-repo-files`.
+- **Commit and PR titles:** `GH-<issue number>: <short summary>`, e.g. `GH-42: fix the date filter`. No prefixes such as `feat:`, and no `#` at the start.
+- **Branch name:** `GH-<issue number>-<short-name>`, e.g. `GH-2-repo-templates`.
+- **PR description:** fill in the [template](.github/pull_request_template.md) that GitHub shows when you open the PR.
 - `main` is protected: PRs need green checks and are squash-merged, so the PR title becomes the commit title.
-
-## PR description
-
-The first line links the issue:
-
-- Story: `Refs #N`. Merging doesn't close the story, because it still goes through QA.
-- Task or bug: `Closes #N`.
-- PR from the `quid-e2e` repo: `Closes Andro3Grazie/quid#N`.
-
-Then:
-
-- **Summary** (required): the approach and any notable choice, 2–5 lines.
-- **How it was tested** (required).
-- **Notes** (optional): risks, follow-ups, explanations.
 
 ## Tests
 
@@ -51,7 +32,7 @@ Then:
   - Unit and integration: Swift Testing, with ViewInspector for SwiftUI views where useful.
   - UI: a few XCUITest smoke tests, with Xcode's accessibility audit.
   - Performance: tests on synthetic data.
-- Put the criterion id (e.g. `EXP-01.2`) in the test name or a tag.
+- Put the criterion id, `GH-<issue number>.<scenario number>` (e.g. `GH-24.2`), in the test name or a tag.
 - Use synthetic data only, never real financial data.
 - Don't change accessibility identifiers by accident: the tests in `quid-e2e` depend on them.
 

@@ -6,6 +6,19 @@ A native macOS app to record expenses and incomes and understand where the money
 
 **Status:** early development. There is nothing to install yet.
 
+## Quick start
+
+To build Quid from source you need macOS 26 or later, Xcode 27.2 and [Homebrew](https://brew.sh).
+
+```sh
+git clone https://github.com/Andro3Grazie/quid.git
+cd quid
+make setup
+open Quid.xcodeproj
+```
+
+`make setup` arrives with [#3](https://github.com/Andro3Grazie/quid/issues/3): until then there is nothing to build.
+
 ## Documentation
 
 - [Vision](docs/vision.md): why Quid exists, scope, quality requirements, glossary
@@ -15,6 +28,20 @@ A native macOS app to record expenses and incomes and understand where the money
 - [GitHub Issues](https://github.com/Andro3Grazie/quid/issues) and the Quid Project: stories, tasks, open questions and their status
 - [Releases](https://github.com/Andro3Grazie/quid/releases): release candidates (Quid Beta) and final releases (Quid)
 
+## Security
+
+Please don't open a public issue for a security problem. [Report it privately](https://github.com/Andro3Grazie/quid/security/advisories/new) through GitHub's private vulnerability reporting.
+
+## Dependencies
+
+Every dependency has a GPL-compatible license. These are the ones chosen for 0.1.0, each added with the issue shown:
+
+| Dependency | License | Used for | Added in |
+|---|---|---|---|
+| [SQLite.swift](https://github.com/jberkel/SQLite.swift) | MIT | Database access | [#4](https://github.com/Andro3Grazie/quid/issues/4) |
+| [SQLCipher.swift](https://github.com/sqlcipher/SQLCipher.swift) | BSD-3-Clause | Database encryption | [#4](https://github.com/Andro3Grazie/quid/issues/4) |
+| [ViewInspector](https://github.com/nalexn/ViewInspector) | MIT | SwiftUI view tests, not in the app | [#8](https://github.com/Andro3Grazie/quid/issues/8) |
+
 ## License
 
-GPL-3.0
+[GPL-3.0](LICENSE)

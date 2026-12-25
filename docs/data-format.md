@@ -1,6 +1,6 @@
 # Data format (CSV)
 
-Quid imports and exports raw data in this format. Export always follows these rules, and import accepts the result, so an export can be imported back with no changes. The stories that implement it are DAT-01, DAT-02 and DAT-03 on GitHub.
+Quid imports and exports raw data in this format. Export always follows these rules, and import accepts the result, so an export can be imported back with no changes. The stories that implement it are GitHub issues.
 
 ## Rules for every file
 
