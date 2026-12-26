@@ -2,7 +2,9 @@
 
 ## Setup
 
-Setup instructions and git hooks arrive with [#6](https://github.com/Andro3Grazie/quid/issues/6). The Xcode project is generated with XcodeGen: edit `project.yml`, never the `.xcodeproj`, which isn't committed.
+Run `make setup`: it installs the tools and generates the Xcode project. Git hooks arrive with [#6](https://github.com/Andro3Grazie/quid/issues/6).
+
+The Xcode project is generated with XcodeGen: edit `project.yml`, never the `.xcodeproj`, which isn't committed. Run `make setup` again after changing `project.yml` or adding, moving or deleting files in `App/` or `UITests/`.
 
 ## Pick an issue
 

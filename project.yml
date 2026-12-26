@@ -1,0 +1,106 @@
+# Source of the Xcode project. Run `make setup` after changing it.
+name: Quid
+
+options:
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  xcodeVersion: "27.2"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: true
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEAD_CODE_STRIPPING: true
+    ENABLE_USER_SCRIPT_SANDBOXING: true
+    STRING_CATALOG_GENERATE_SYMBOLS: true
+
+packages:
+  FinanceCore:
+    path: Packages/FinanceCore
+  FinanceSecurity:
+    path: Packages/FinanceSecurity
+  FinanceStore:
+    path: Packages/FinanceStore
+
+targetTemplates:
+  QuidApp:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    dependencies:
+      - package: FinanceCore
+      - package: FinanceSecurity
+      - package: FinanceStore
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: App/Quid.entitlements
+        ENABLE_HARDENED_RUNTIME: true
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
+      configs:
+        Release:
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: false
+  LaunchTests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - UITests
+    settings:
+      base:
+        INFOPLIST_FILE: UITests/Info.plist
+
+targets:
+  Quid:
+    templates: [QuidApp]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.andro3grazie.quid
+  QuidBeta:
+    templates: [QuidApp]
+    productName: Quid Beta
+    settings:
+      base:
+        PRODUCT_NAME: Quid Beta
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.andro3grazie.quid.beta
+  QuidUITests:
+    templates: [LaunchTests]
+    dependencies:
+      - target: Quid
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.andro3grazie.quid.uitests
+        TESTED_APP_NAME: Quid
+  QuidBetaUITests:
+    templates: [LaunchTests]
+    dependencies:
+      - target: QuidBeta
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.andro3grazie.quid.beta.uitests
+        TESTED_APP_NAME: Quid Beta
+
+schemes:
+  Quid:
+    build:
+      targets:
+        Quid: all
+    test:
+      targets: [QuidUITests]
+  Quid Beta:
+    build:
+      targets:
+        QuidBeta: all
+    test:
+      targets: [QuidBetaUITests]
+  All:
+    build:
+      targets:
+        Quid: all
+        QuidBeta: all
+    test:
+      targets: [QuidUITests, QuidBetaUITests]

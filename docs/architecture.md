@@ -62,7 +62,7 @@ flowchart LR
 
 Both builds are published on GitHub Releases, ad-hoc signed and not notarized. They install side by side, each with its own sandbox and encrypted database:
 
-- **Quid Beta:** `io.github.andro3grazie.quid.beta`, with its own icon
+- **Quid Beta:** `io.github.andro3grazie.quid.beta`
 - **Quid:** `io.github.andro3grazie.quid`
 
 ## Crosscutting concepts
