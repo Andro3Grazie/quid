@@ -17,7 +17,9 @@ make setup
 open Quid.xcodeproj
 ```
 
-`make setup` arrives with [#3](https://github.com/Andro3Grazie/quid/issues/3): until then there is nothing to build.
+`make setup` installs the tools with Homebrew and generates the Xcode project. In Xcode, choose the scheme **Quid** or **Quid Beta** and press Run. No Apple developer account is needed.
+
+For now, the app is an empty window.
 
 ## Documentation
 
@@ -40,6 +42,7 @@ Every dependency has a GPL-compatible license. These are the ones chosen for 0.1
 |---|---|---|---|
 | [SQLite.swift](https://github.com/jberkel/SQLite.swift) | MIT | Database access | [#4](https://github.com/Andro3Grazie/quid/issues/4) |
 | [SQLCipher.swift](https://github.com/sqlcipher/SQLCipher.swift) | BSD-3-Clause | Database encryption | [#4](https://github.com/Andro3Grazie/quid/issues/4) |
+| [XcodeGen](https://github.com/yonaskolb/XcodeGen) | MIT | Generates the Xcode project, not in the app | [#3](https://github.com/Andro3Grazie/quid/issues/3) |
 | [ViewInspector](https://github.com/nalexn/ViewInspector) | MIT | SwiftUI view tests, not in the app | [#8](https://github.com/Andro3Grazie/quid/issues/8) |
 
 ## License
