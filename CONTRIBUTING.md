@@ -52,12 +52,37 @@ The GitHub issue number is the only id, whatever the issue type:
 
 ## Quality gates
 
-CI enforces all of these. Git hooks run the format check, lint, gitleaks and title check on commit, and the package tests on push.
+CI enforces all of these.
 
 - SwiftFormat, and SwiftLint in strict mode with complexity and length limits
 - gitleaks (secrets)
 - At least 80% line coverage on each of the three packages, measured by `scripts/coverage.py`
 - PR title format, except for Dependabot
+- The build and the UI tests of both apps
+- A Release build of both apps: it launches, the hardened runtime is on, and it has only the [two agreed entitlements](docs/architecture.md#decisions)
+
+CI runs on pull requests only. If only the title is wrong, fix it and re-run the failed jobs.
+
+## Releases
+
+A tag on `main` builds the app, runs the Release checks and publishes it on GitHub Releases. The app's version is `X.Y.Z` from the tag, and its build number is the CI run number. For a candidate, `-rc.N` appears only in the zip name and the release title.
+
+1. Push a tag `vX.Y.Z-rc.N`, e.g. `v0.1.0-rc.1`: it publishes **Quid Beta** as a pre-release.
+   ```
+   git switch main && git pull
+   git tag v0.1.0-rc.1
+   git push origin v0.1.0-rc.1
+   ```
+2. Test Quid Beta. If something is wrong, fix it in a PR and tag the next candidate.
+3. Push a tag `vX.Y.Z` on the commit of the tested candidate: it publishes **Quid**.
+
+## Branch protection
+
+These settings on GitHub protect `main`, in **Settings > Rules > Rulesets**, with the default branch as the target:
+
+- **Restrict deletions** and **Block force pushes**
+- **Require a pull request before merging**, with **Squash** as the only allowed merge method
+- **Require status checks to pass**, with only **CI passed** as the required check, and **Require branches to be up to date before merging**
 
 ## Definition of Done for a PR
 

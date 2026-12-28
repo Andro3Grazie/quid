@@ -2,44 +2,28 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
-env:
-  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  cancel-in-progress: true
 
 jobs:
-  package-tests:
-    name: Test ${{ matrix.package }}
+  checks:
+    name: Checks
     runs-on: xcode-27
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        package: [FinanceCore, FinanceSecurity, FinanceStore]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: xcodebuild -version && swift --version
-      - name: Tests and coverage
-        run: ./scripts/coverage.py "${{ matrix.package }}"
-
-  quality-gates:
-    name: Quality gates
-    runs-on: xcode-27
-    timeout-minutes: 15
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - run: brew bundle install --no-upgrade
-      - run: mise install --locked
+          persist-credentials: false
+      - run: xcodebuild -version && swift --version
+      - run: make setup
       - name: Format
         if: ${{ !cancelled() }}
         run: mise exec -- swiftformat --lint .
@@ -49,3 +33,45 @@ jobs:
       - name: Secrets
         if: ${{ !cancelled() }}
         run: mise exec -- gitleaks git --redact --verbose
+      - name: Package tests and coverage
+        if: ${{ !cancelled() }}
+        run: make coverage
+      - name: Build and UI tests
+        if: ${{ !cancelled() }}
+        run: make test-ui
+      - name: Release build, entitlements and launch
+        if: ${{ !cancelled() }}
+        run: ./scripts/build-release.sh
+
+  title:
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the title
+        if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: ./scripts/check-title.sh "$(gh pr view "$PR_NUMBER" --json title --jq .title)"
+
+  passed:
+    name: CI passed
+    needs: [checks, title]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
