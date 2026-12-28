@@ -8,7 +8,7 @@ A native macOS app to record expenses and incomes and understand where the money
 
 ## Quick start
 
-To build Quid from source you need macOS 26 or later, Xcode 27.2 and [Homebrew](https://brew.sh).
+To build Quid from source you need a Mac with Apple silicon, macOS 26 or later, Xcode 27.2 and [Homebrew](https://brew.sh).
 
 ```sh
 git clone https://github.com/Andro3Grazie/quid.git
@@ -17,7 +17,7 @@ make setup
 open Quid.xcodeproj
 ```
 
-`make setup` installs the tools with Homebrew and generates the Xcode project. In Xcode, choose the scheme **Quid** or **Quid Beta** and press Run. No Apple developer account is needed.
+`make setup` installs the tools and git hooks, and generates the Xcode project. In Xcode, choose the scheme **Quid** or **Quid Beta** and press Run. No Apple developer account is needed.
 
 For now, the app is an empty window.
 
@@ -46,6 +46,8 @@ Every dependency has a GPL-compatible license. These are the ones chosen for 0.1
 | [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) | MIT | Formats the code, not in the app | [#5](https://github.com/Andro3Grazie/quid/issues/5) |
 | [SwiftLint](https://github.com/realm/SwiftLint) | MIT | Checks style, complexity and length, not in the app | [#5](https://github.com/Andro3Grazie/quid/issues/5) |
 | [gitleaks](https://github.com/gitleaks/gitleaks) | MIT | Finds secrets in commits, not in the app | [#5](https://github.com/Andro3Grazie/quid/issues/5) |
+| [mise](https://github.com/jdx/mise) | MIT | Installs the tools in fixed versions, not in the app | [#6](https://github.com/Andro3Grazie/quid/issues/6) |
+| [Lefthook](https://github.com/evilmartians/lefthook) | MIT | Runs the git hooks, not in the app | [#6](https://github.com/Andro3Grazie/quid/issues/6) |
 | [ViewInspector](https://github.com/nalexn/ViewInspector) | MIT | SwiftUI view tests, not in the app | [#8](https://github.com/Andro3Grazie/quid/issues/8) |
 
 ## License

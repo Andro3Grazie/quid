@@ -2,9 +2,21 @@
 
 ## Setup
 
-Run `make setup`: it installs the tools and generates the Xcode project. Git hooks arrive with [#6](https://github.com/Andro3Grazie/quid/issues/6).
+You need a Mac with Apple silicon, Xcode 27.2 and [Homebrew](https://brew.sh). Run `make setup`: it installs the tools and the git hooks, and generates the Xcode project.
 
-The Xcode project is generated with XcodeGen: edit `project.yml`, never the `.xcodeproj`, which isn't committed. Run `make setup` again after changing `project.yml` or a package version, or after adding, moving or deleting files in `App/` or `UITests/`.
+[mise](https://mise.jdx.dev) installs the tools in the versions pinned in `mise.toml` and `mise.lock`, and CI uses the same ones. To run a tool yourself, put `mise exec --` in front, e.g. `mise exec -- swiftlint`.
+
+The git hooks run on their own and stop the commit or push if a check fails:
+
+| When | What runs |
+|---|---|
+| Before a commit | Format check and lint on the staged Swift files, and gitleaks on the staged changes |
+| After you write the commit message | Title check, `GH-<issue number>: <short summary>` |
+| Before a push | The package tests |
+
+If the format check fails, run `make format` and stage the files again.
+
+The Xcode project is generated with XcodeGen: edit `project.yml`, never the `.xcodeproj`, which isn't committed. Run `make setup` again after changing `project.yml`, `mise.toml` or a package version, or after adding, moving or deleting files in `App/` or `UITests/`.
 
 ## Pick an issue
 

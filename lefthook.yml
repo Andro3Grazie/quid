@@ -1,0 +1,25 @@
+lefthook: /opt/homebrew/bin/mise exec -- lefthook
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: "*.swift"
+      run: swiftformat --lint {staged_files}
+    - name: lint
+      glob: "*.swift"
+      run: swiftlint lint --quiet {staged_files}
+    - name: secrets
+      run: gitleaks git --staged --redact --no-banner
+
+commit-msg:
+  skip:
+    - merge
+  jobs:
+    - name: title
+      run: scripts/check-title.sh "$(head -n 1 {1})"
+
+pre-push:
+  jobs:
+    - name: package tests
+      run: make test
