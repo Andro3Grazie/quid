@@ -39,12 +39,13 @@ jobs:
         with:
           fetch-depth: 0
       - run: brew bundle install --no-upgrade
+      - run: mise install --locked
       - name: Format
         if: ${{ !cancelled() }}
-        run: swiftformat --lint .
+        run: mise exec -- swiftformat --lint .
       - name: Lint
         if: ${{ !cancelled() }}
-        run: swiftlint
+        run: mise exec -- swiftlint
       - name: Secrets
         if: ${{ !cancelled() }}
-        run: gitleaks git --redact --verbose
+        run: mise exec -- gitleaks git --redact --verbose

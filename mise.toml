@@ -1,0 +1,7 @@
+# After changing a version, run `mise lock --platform macos-arm64` and commit mise.lock too.
+[tools]
+gitleaks = "8.30.1"
+lefthook = "2.3.3"
+swiftformat = "0.64.8"
+swiftlint = "0.65.1"
+xcodegen = "2.49.1"

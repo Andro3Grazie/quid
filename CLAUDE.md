@@ -10,7 +10,7 @@ Native macOS app for personal finance: local only, encrypted, no network access.
 - Stories, tasks and acceptance criteria: GitHub issues (`gh issue view N`)
 - Coding style, tests, quality gates: `CONTRIBUTING.md`
 
-## Commands (being added during 0.1.0)
+## Commands
 
 - `make setup`: install tools and git hooks, generate the Xcode project
 - `make format` / `make lint`: format the code / check format and lint
