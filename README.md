@@ -43,6 +43,9 @@ Every dependency has a GPL-compatible license. These are the ones chosen for 0.1
 | [SQLite.swift](https://github.com/jberkel/SQLite.swift) | MIT | Database access | [#4](https://github.com/Andro3Grazie/quid/issues/4) |
 | [SQLCipher.swift](https://github.com/sqlcipher/SQLCipher.swift) | BSD-3-Clause | Database encryption | [#4](https://github.com/Andro3Grazie/quid/issues/4) |
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | MIT | Generates the Xcode project, not in the app | [#3](https://github.com/Andro3Grazie/quid/issues/3) |
+| [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) | MIT | Formats the code, not in the app | [#5](https://github.com/Andro3Grazie/quid/issues/5) |
+| [SwiftLint](https://github.com/realm/SwiftLint) | MIT | Checks style, complexity and length, not in the app | [#5](https://github.com/Andro3Grazie/quid/issues/5) |
+| [gitleaks](https://github.com/gitleaks/gitleaks) | MIT | Finds secrets in commits, not in the app | [#5](https://github.com/Andro3Grazie/quid/issues/5) |
 | [ViewInspector](https://github.com/nalexn/ViewInspector) | MIT | SwiftUI view tests, not in the app | [#8](https://github.com/Andro3Grazie/quid/issues/8) |
 
 ## License
