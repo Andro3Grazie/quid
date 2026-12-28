@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
@@ -25,6 +25,26 @@ jobs:
       matrix:
         package: [FinanceCore, FinanceSecurity, FinanceStore]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: xcodebuild -version && swift --version
-      - run: swift test --package-path "Packages/${{ matrix.package }}" --only-use-versions-from-resolved-file
+      - name: Tests and coverage
+        run: ./scripts/coverage.py "${{ matrix.package }}"
+
+  quality-gates:
+    name: Quality gates
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: brew bundle install --no-upgrade
+      - name: Format
+        if: ${{ !cancelled() }}
+        run: swiftformat --lint .
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: swiftlint
+      - name: Secrets
+        if: ${{ !cancelled() }}
+        run: gitleaks git --redact --verbose

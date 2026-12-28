@@ -42,9 +42,9 @@ The GitHub issue number is the only id, whatever the issue type:
 
 CI enforces all of these. Git hooks run the format check, lint, gitleaks and title check on commit, and the package tests on push.
 
-- SwiftFormat, and SwiftLint in strict mode
-- Periphery (unused code) and gitleaks (secrets)
-- At least 80% line coverage on the three packages
+- SwiftFormat, and SwiftLint in strict mode with complexity and length limits
+- gitleaks (secrets)
+- At least 80% line coverage on each of the three packages, measured by `scripts/coverage.py`
 - PR title format, except for Dependabot
 
 ## Definition of Done for a PR

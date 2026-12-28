@@ -27,7 +27,7 @@ final class TemporaryDatabase {
         (0 ..< getdtablesize()).contains { descriptor in
             var path = [UInt8](repeating: 0, count: Int(MAXPATHLEN))
             guard fcntl(descriptor, F_GETPATH, &path) != -1 else { return false }
-            return String(decoding: path, as: UTF8.self).contains(folder.lastPathComponent)
+            return String(bytes: path, encoding: .utf8)?.contains(folder.lastPathComponent) == true
         }
     }
 

@@ -1,0 +1,6 @@
+--swift-version 6.2
+--exclude **/.build,build
+--max-width 120
+--trailing-commas collections-only
+
+--disable swiftTestingTestCaseNames
