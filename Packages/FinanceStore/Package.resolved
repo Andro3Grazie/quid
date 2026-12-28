@@ -1,0 +1,24 @@
+{
+  "originHash" : "ecca67666c57e370be2a33b341210ce5f9818484563791ff76ffc9506ee3e16a",
+  "pins" : [
+    {
+      "identity" : "sqlcipher.swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sqlcipher/SQLCipher.swift",
+      "state" : {
+        "revision" : "356aa093b6b29a66b015f6adb11cf08663504a48",
+        "version" : "4.22.0"
+      }
+    },
+    {
+      "identity" : "sqlite.swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jberkel/SQLite.swift.git",
+      "state" : {
+        "revision" : "d89a552d616700b566a6d237a41f2895b80eed5a",
+        "version" : "0.18.0"
+      }
+    }
+  ],
+  "version" : 3
+}

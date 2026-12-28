@@ -30,6 +30,7 @@ Only the choices that aren't obvious:
 - **SQLite.swift with SQLCipher:** the database is encrypted from day one, and GRDB would need a fork that has to be kept in sync.
 - **Key model:** a random data key encrypts the database and is stored only wrapped, by the passphrase and by the recovery key, with an optional Touch ID copy in the Keychain. Changing the passphrase doesn't re-encrypt the data, and there is no backdoor.
 - **No network access:** the sandbox has no network entitlements, so the app can't send data anywhere and anyone can verify it.
+- **Library validation is off:** releases use the hardened runtime, which only loads libraries signed by Apple or by the app's own developer team. Ad-hoc signed apps have no team, so macOS would refuse the SQLCipher library and the app wouldn't start. The entitlement `com.apple.security.cs.disable-library-validation` turns off that one check. It is the only exception to the hardened runtime, and it goes away if releases are ever signed with a Developer ID.
 - **Trunk-based, with release candidates on Quid Beta:** everything merges into `main`, and testing a candidate never touches real data.
 - **Black-box tests in `quid-e2e`:** a separate repo tests the packaged app from the outside, as a user gets it. It finds elements by accessibility identifier, so identifiers are documented in this repo and changed only on purpose.
 
@@ -76,4 +77,4 @@ Both builds are published on GitHub Releases, ad-hoc signed and not notarized. T
 
 ## Risks
 
-- **Encrypted storage setup:** SQLite.swift with SQLCipher has to build both locally and in CI. The foundation phase proves it before anything depends on it. If it fails, stop and choose a fallback openly.
+- **Encrypted storage setup:** settled in [#4](https://github.com/Andro3Grazie/quid/issues/4). SQLite.swift with SQLCipher works in the package tests and in the sandboxed release apps.
